@@ -1,4 +1,4 @@
-/* BUILD: i soldati già pronti. eq = codici dei pezzi in prodotti.js; sfondo = immagine dietro al soldato */
+/* BUILD: i soldati già pronti. eq = codici dei pezzi in prodotti.js; sfondo = immagine antica dietro al soldato, vuoto se non c'è */
 const BUILD=[
  {
   "id": "normanno",
@@ -7,8 +7,8 @@ const BUILD=[
   "luogo": "Normandia",
   "area": "ovest",
   "img": "img/build-normanno.jpg",
-  "sfondo": "img/sfondo-normanno.jpg",
-  "sfondoNota": "scena originale di Monstra",
+  "sfondo": "img/fregio-bayeux.jpg",
+  "sfondoNota": "figure dall'Arazzo di Bayeux, montaggio",
   "testo": "Guglielmo di Normandia attraversa la Manica. Il cavaliere porta usbergo, elmo con nasale e scudo a mandorla.",
   "fonte": "Arazzo di Bayeux, ricamo dell'XI secolo. Cosa si portasse sotto la maglia in questi anni è discusso: qui c'è una semplice tunica di lana. L'araldica vera nasce più tardi, verso la metà del XII secolo. Le fasce alle gambe e la lancia vengono dalle stesse scene.",
   "eq": {
@@ -43,8 +43,8 @@ const BUILD=[
   "luogo": "Bretagna",
   "area": "ovest",
   "img": "img/build-bretone.jpg",
-  "sfondo": "img/sfondo-bretone.jpg",
-  "sfondoNota": "scena originale di Monstra",
+  "sfondo": "img/fregio-bayeux.jpg",
+  "sfondoNota": "figure dall'Arazzo di Bayeux, montaggio",
   "testo": "Ieri nemico di Guglielmo, oggi al suo fianco. A Hastings i Bretoni formano l'ala sinistra dell'esercito.",
   "fonte": "Arazzo di Bayeux, scene della campagna in Bretagna e di Hastings. I disegni sugli scudi non sono ancora araldica: qui il motivo è inventato.",
   "eq": {
@@ -79,8 +79,8 @@ const BUILD=[
   "luogo": "Francia",
   "area": "ovest",
   "img": "img/build-cavaliere12.jpg",
-  "sfondo": "img/sfondo-cavaliere12.jpg",
-  "sfondoNota": "scena originale di Monstra",
+  "sfondo": "",
+  "sfondoNota": "",
   "testo": "Tornei, crociate e vassalli riottosi. La maglia ora arriva fino alle mani e lo scudo perde la punta in alto.",
   "fonte": "Sigilli e miniature della seconda metà del XII secolo. Stemma di fantasia.",
   "eq": {
@@ -115,8 +115,8 @@ const BUILD=[
   "luogo": "Contea di Tripoli",
   "area": "terrasanta",
   "img": "img/build-ospitaliere.jpg",
-  "sfondo": "img/sfondo-ospitaliere.jpg",
-  "sfondoNota": "scena originale di Monstra",
+  "sfondo": "",
+  "sfondoNota": "",
   "testo": "Monaco, infermiere e guerriero. Dal Krak dei Cavalieri il suo ordine tiene in piedi quel che resta degli stati crociati.",
   "fonte": "Ordine di San Giovanni: mantello nero con croce bianca. La croce a otto punte così come la conosciamo si afferma più tardi, quindi qui è semplice.",
   "eq": {
@@ -157,8 +157,8 @@ const BUILD=[
   "luogo": "Regno di Gerusalemme",
   "area": "terrasanta",
   "img": "img/build-templare.jpg",
-  "sfondo": "img/sfondo-templare.jpg",
-  "sfondoNota": "scena originale di Monstra",
+  "sfondo": "",
+  "sfondoNota": "",
   "testo": "Il mantello bianco è dei cavalieri. I sergenti portano il nero, e sono loro la maggioranza dell'ordine.",
   "fonte": "Regola del Tempio: bianco per i cavalieri, nero o bruno per i sergenti, con la croce rossa. Rosso su nero rompe la regola araldica, ma qui è una divisa, non uno stemma.",
   "eq": {
@@ -200,8 +200,8 @@ const BUILD=[
   "luogo": "Contea di Tolosa",
   "area": "ovest",
   "img": "img/build-tolosa.jpg",
-  "sfondo": "img/sfondo-tolosa.jpg",
-  "sfondoNota": "scena originale di Monstra",
+  "sfondo": "",
+  "sfondoNota": "",
   "testo": "Al servizio del conte Raimondo VI contro i crociati venuti dal nord. È la guerra degli Albigesi.",
   "fonte": "Croce dei conti di Tolosa, documentata dai loro sigilli. Elmo e sopravveste da miniature e sculture attorno al 1200.",
   "eq": {
@@ -237,8 +237,8 @@ const BUILD=[
   "luogo": "Francia e Terrasanta",
   "area": "ovest",
   "img": "img/build-crociato.jpg",
-  "sfondo": "img/sfondo-crociato.jpg",
-  "sfondoNota": "scena originale di Monstra",
+  "sfondo": "",
+  "sfondoNota": "",
   "testo": "Luigi IX è in crociata. La maglia copre quasi tutto il corpo, il grande elmo chiude il volto e la sopravveste mostra i colori.",
   "fonte": "Bibbia Morgan (Morgan Library, New York, MS M.638), miniata in Francia verso la metà del Duecento.",
   "eq": {
@@ -311,8 +311,8 @@ const BUILD=[
   "luogo": "Lombardia",
   "area": "italia",
   "img": "img/build-lombardo.jpg",
-  "sfondo": "img/sfondo-lombardo.jpg",
-  "sfondoNota": "scena originale di Monstra",
+  "sfondo": "",
+  "sfondoNota": "",
   "testo": "Gian Galeazzo Visconti domina la Lombardia. Le piastre coprono petto e arti, la maglia resta nei punti scoperti.",
   "fonte": "Armatura n. 13 di Castel Coira (Churburg), a Sluderno, con petto segmentato fatto a Milano verso il 1390. Gambe e farsetto sono ricostruiti per confronto.",
   "eq": {
@@ -348,8 +348,8 @@ const BUILD=[
   "luogo": "Milano",
   "area": "italia",
   "img": "img/build-milanese.jpg",
-  "sfondo": "img/sfondo-milanese.jpg",
-  "sfondoNota": "scena originale di Monstra",
+  "sfondo": "",
+  "sfondoNota": "",
   "testo": "Le botteghe milanesi esportano in tutta Europa. Superfici grandi e tonde, spallacci ampi, scudo ormai inutile a cavallo.",
   "fonte": "Armatura «Avant» dei Glasgow Museums, fatta a Milano verso il 1440-45. La celata con barbozza è una scelta compatibile, più tipica della metà del secolo.",
   "eq": {
