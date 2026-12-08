@@ -1,0 +1,29 @@
+/* ARMERIA: avatar sul piedistallo, sotto i pezzi indossati; toccandone uno si vedono le alternative */
+{
+const e=M.esc,nuova=()=>{const b=BUILD.find(q=>q.id=='milanese');return{nome:'La mia build',eq:{...b.eq},stemma:{...b.stemma}}};let fs='',fo='tutti',tinte=false,pf='';
+const A=M.attuale=()=>{const a=M.st.attuale||(M.st.attuale=nuova());if(!a.stemma)a.stemma=M.comeStemma(a.col||{});delete a.col;a.manto=a.manto||{c:'nero',f:'',fc:'argento'};return a};
+const copia=q=>({nome:q.nome,eq:{...q.eq},stemma:{...M.comeStemma(q.stemma||q.col||{})},manto:{...(q.manto||{c:'nero',f:'',fc:'argento'})}});
+const disegna=()=>{const el=document.getElementById('s-armeria'),a=A(),l=M.pezzi(a.eq),ep=M.epoca(a.eq),kg=l.reduce((s,p)=>s+(+p.peso||0),0),tot=l.reduce((s,p)=>s+ +p.prezzo,0);
+ const inv=M.catalogo().filter(p=>M.giusto(p)&&(!fs||p.slot==fs)&&(fo=='tutti'||fo=='salvati'&&M.st.cuori.includes(p.id)||fo=='carrello'&&M.st.carrello[p.id])),sx=document.getElementById('inv')?.scrollLeft||0;
+ const op=(l,v)=>l.map(([k,t])=>`<option value="${k}" ${k==v?'selected':''}>${t}</option>`).join(''),tt=Object.keys(M.TINTE).map(k=>[k,k]);
+ const mob=kg<18?'Alta':kg<30?'Media':'Bassa',no=ep&&ep.salto>0,ns=Object.keys(M.SLOT).length;
+ el.innerHTML=`<header id="cap"><input id="nomeb" aria-label="Nome della build" value="${e(a.nome)}" maxlength="40"><div><span>Pezzi indossati</span><i>${Object.keys(M.SLOT).map((s,i)=>`<b class="${i<l.length?'on':''}"></b>`).join('')}</i><span>${l.length}/${ns}</span></div></header>
+ <section id="av">${M.avatar(a.eq,a.stemma,a.manto,1)}<dl><dt>Peso totale</dt><dd>${kg.toFixed(1).replace('.',',')} kg</dd><dt>Epoca</dt><dd class="${no?'no':''}">${!ep?'-':no?'Anacronismo':ep.da+'-'+ep.a}</dd><dt>Mobilità</dt><dd>${mob}</dd></dl><div id="strum"><button id="tin" aria-expanded="${tinte}">${M.piatto(a.stemma)}<span>Stemma</span></button><button id="vuota"><svg viewBox="0 0 24 24"><path d="M5 7H19M9 7V4H15V7M7 7L8 20H16L17 7"/></svg><span>Spoglia</span></button></div>${no?`<p id="coe">Circa ${ep.salto} anni tra «${e(ep.vecchio.nome)}» e «${e(ep.nuovo.nome)}»</p>`:''}${tinte?`<div id="tinte"><div id="scst">${[a.stemma,...M.st.stemmi].map((q,i)=>`<button data-st="${i}" title="${e(q.nome)}">${M.piatto(q)}</button>`).join('')}</div><a class="bt pr" href="#stemma">Crea o modifica</a>${a.eq.manto?`<label>Mantello<select id="m-c">${op(tt,a.manto.c)}</select></label><label>Segno<select id="m-f">${op([['','nessuno'],['crossFormee','croce'],['crossTemplar','croce patente'],['crossMaltese','otto punte'],['fleurDeLis','giglio']],a.manto.f)}</select></label><label>Colore segno<select id="m-fc">${op(tt,a.manto.fc)}</select></label>`:''}<button id="tin2">Fatto</button></div>`:''}</section>
+ <section id="sotto"><div class="chips">${fs?`<button data-slot="${fs}" class="on" aria-label="Torna a tutti i pezzi indossati"><svg viewBox="0 0 24 24"><path d="M20 12H5M11 5L4 12L11 19"/></svg>${M.SLOT[fs]}</button>${[['tutti','Tutti'],['salvati','Salvati'],['carrello','Nel carrello']].map(([k,t])=>`<button data-fo="${k}" class="${fo==k?'se':''}">${t}</button>`).join('')}`:'<span class="s">Tocca un pezzo per cambiarlo</span>'}${fs?M.spunta():''}</div>
+ <div id="inv">${!fs?Object.entries(M.SLOT).map(([s,t])=>{const p=M.prod(a.eq[s]);return `<button data-slot="${s}" class="${p?'':'vu'}"><span class="ft">${p?M.foto(p):'+'}</span><small>${t}</small><b>${p?e(p.nome):'Vuoto'}</b><span>${p?M.euro(p.prezzo):'Scegli'}</span></button>`}).join(''):(a.eq[fs]?`<button data-via="${fs}" class="vu"><span class="ft">×</span><small>${M.SLOT[fs]}</small><b>Togli il pezzo</b></button>`:'')+inv.map(p=>{const on=a.eq[p.slot]==p.id;return `<button data-ind="${e(p.id)}" class="${on?'on':''}" aria-pressed="${on}"><span class="ft">${M.foto(p)}</span><small>${e(p.da)}-${e(p.a)}</small><b>${e(p.nome)}</b><span>${M.euro(p.prezzo)}${on?' <em>Indossato</em>':''}</span></button>`}).join('')||'<p>Nessun pezzo adatto qui. Togli la spunta o tocca «Tutti».</p>'}</div>
+ <div id="azb"><button id="salvab">Salva build</button><button class="pr" id="compra">Compra i pezzi<small>${M.euro(tot)}</small></button></div></section>`;
+ document.getElementById('inv').scrollLeft=pf==fs?sx:0;pf=fs};
+M.indossa=p=>{A().eq[p.slot]=p.id;M.salva()};
+M.sezione('armeria',el=>{A();disegna();M.ridisegna=()=>M.ora=='armeria'?disegna():M.mostra();
+ el.onclick=x=>{const b=x.target.closest('button');if(!b)return;const d=b.dataset,a=A();
+  if(d.st>0)a.stemma={...M.comeStemma(M.st.stemmi[d.st-1])};else if(d.st)return;else if(d.via)delete a.eq[d.via];else if(d.slot)fs=fs==d.slot?'':d.slot;else if(d.fo)fo=d.fo;else if(d.ind){const p=M.prod(d.ind);a.eq[p.slot]==p.id?delete a.eq[p.slot]:a.eq[p.slot]=p.id}
+  else if(b.id=='tin'||b.id=='tin2')tinte=!tinte;else if(b.id=='vuota')a.eq={};else if(b.id=='compra')return M.metti(Object.values(a.eq));
+  else if(b.id=='salvab'){const n=a.nome.trim()||'Senza nome',i=M.st.build.findIndex(q=>q.nome==n),c=copia({...a,nome:n});i<0?M.st.build.push(c):M.st.build[i]=c;M.avviso(M.salva()?`«${n}» salvata. La trovi in Salvati`:'Memoria del browser piena: build non salvata');return}else return;
+  M.salva();disegna()};
+ el.oninput=x=>{if(x.target.id=='nomeb'){A().nome=x.target.value;M.salva()}};
+ el.onchange=x=>{const m=x.target.id.match(/^m-(\w+)$/);if(m){A().manto[m[1]]=x.target.value;M.salva();disegna()}}});
+document.addEventListener('click',x=>{const i=x.target.closest('[data-indossa]'),b=x.target.closest('[data-prova]'),m=x.target.closest('[data-mia]');
+ if(i){A();M.indossa(M.prod(i.dataset.indossa));M.vai('armeria')}
+ if(b){const q=BUILD.find(k=>k.id==b.dataset.prova);M.st.attuale=copia({...q,nome:q.nome+' '+q.anno});M.st.filtro={nome:q.luogo,anno:q.anno,area:q.area};M.salva();M.vai('armeria')}
+ if(m){const q=M.st.build[m.dataset.mia];M.st.attuale=copia(q);M.salva();M.vai('armeria')}});
+}
