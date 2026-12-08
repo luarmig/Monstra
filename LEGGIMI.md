@@ -5,7 +5,7 @@ Ogni parte del sito ha il suo file. Per sostituirne una, carica su GitHub il nuo
 | Voglio cambiare | File |
 |---|---|
 | Prodotti, prezzi, foto | `prodotti.js` (si scarica dalla pagina Gestione) |
-| Soldati già pronti | `build.js` e le immagini `img/build-*.jpg` |
+| Soldati già pronti | `build.js` e le immagini `img/sold-*.webp` |
 | Immagine dietro a un soldato | campo `sfondo` in `build.js` (immagine antica nella cartella `img`) |
 | Colori e aspetto generale | `stile.css` |
 | Negozio, scheda prodotto, pagina build | `negozio.js` |
@@ -15,7 +15,9 @@ Ogni parte del sito ha il suo file. Per sostituirne una, carica su GitHub il nuo
 | Figure araldiche | `figure.js` |
 | Icona | `img/icona-192.png`, `img/icona-512.png` |
 | Mappa e nuvole | `mappa.js`, `mappa.css`, `img/mappa-*.jpg` |
-| Figure in prima pagina, piedistallo | `img/fregio-bayeux.jpg`, `img/piedistallo.webp` |
+| Arazzo in prima pagina, fondo di lino, piedistallo | `img/arazzo.jpg`, `img/lino.jpg`, `img/piedistallo.webp` |
+| Finestre dei periodi storici | `img/epoca-*.webp` (disegni originali di Monstra) |
+| Soldati nelle nicchie | `img/sold-*.webp` |
 | Ricerca (studi sulle fonti) | `ricerca.js`, `ricerca.css` |
 | Confini delle nazioni | `mappa-dati.js` |
 | Carrello e salvati | `carrello.js` |
@@ -40,5 +42,6 @@ Ogni parte del sito ha il suo file. Per sostituirne una, carica su GitHub il nuo
 - Confini d'Europa: adattati da Cliopatria, Seshat Global History Databank, CC BY 4.0 (credito obbligatorio, visibile sulla mappa). Nel 476 il regno di Odoacre è aggiunto a mano. Terrasanta: ricostruzione Monstra.
 - Rilievi, coste e fiumi: Natural Earth, pubblico dominio.
 - Corpo, pelle e capelli dell'avatar: MakeHuman, CC0. Luce delle immagini: Poly Haven, CC0 (pacchetto pmndrs). Armature modellate per Monstra.
+- Carattere del titolo: Grenze Gotisch, licenza OFL (`img/grenze.woff2`).
 - Figure araldiche: Armoria, solo quelle CC0, più sette disegnate per Monstra.
 - Icona e sfondo del cavaliere dell'Impero: Codice Manesse, f. 237r, pubblico dominio.

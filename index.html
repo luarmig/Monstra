@@ -2,26 +2,26 @@
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Monstra</title>
 <meta name="claude:search" content="Prototipo in italiano di un negozio online di armature medievali. Si sfoglia il catalogo, si veste un soldato toccando elmo, maglia e armi, si disegna lo stemma, si esplora una mappa politica medievale, si confrontano fonti antiche con le ricostruzioni e si caricano nuovi prodotti. E-commerce, rievocazione storica, configuratore di armature.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=Roboto:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="stile.css?v=6"><link rel="stylesheet" href="armeria.css?v=6"><link rel="stylesheet" href="mappa.css?v=6"><link rel="stylesheet" href="stemma.css?v=6"><link rel="stylesheet" href="ricerca.css?v=6">
-<link rel="icon" href="img/icona-192.png"><link rel="apple-touch-icon" href="img/icona-192.png"><link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#faf8f4">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="stile.css?v=7"><link rel="stylesheet" href="armeria.css?v=7"><link rel="stylesheet" href="mappa.css?v=7"><link rel="stylesheet" href="stemma.css?v=7"><link rel="stylesheet" href="ricerca.css?v=7">
+<link rel="icon" href="img/icona-192.png"><link rel="apple-touch-icon" href="img/icona-192.png"><link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#2f1d15">
 </head><body>
-<header id="testata"><a href="#negozio" id="marchio">MONSTRA</a><nav id="menu" aria-label="Sezioni"></nav><div id="ic"><a href="#stemma" aria-label="Stemma" title="Stemma"><svg viewBox="0 0 24 24"><path d="M4 3H20V10Q19 18 12 21Q5 18 4 10ZM12 3V21M4 10H20"/></svg></a><a href="#salvati" aria-label="Salvati" title="Salvati"><svg viewBox="0 0 24 24"><path d="M12 20C4 14 3 10 3 8a4.500 4.500 0 0 1 9-1a4.500 4.500 0 0 1 9 1c0 2-1 6-9 12z"/></svg></a><a href="#gestione" aria-label="Gestione prodotti" title="Gestione prodotti"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.200"/><circle cx="12" cy="9.500" r="3"/><path d="M6 18.500Q8 14.500 12 14.500Q16 14.500 18 18.500"/></svg></a></div></header>
-<div id="sezioni"></div><div id="nubi" aria-hidden="true"><b></b></div><div id="avviso" role="status"></div>
+<header id="testata"><a href="#negozio" id="marchio">Monstra</a><nav id="menu" aria-label="Sezioni"></nav><div id="ic"><a class="i-stemma" href="#stemma" aria-label="Stemmi" title="Stemmi"><svg viewBox="0 0 24 24"><path d="M4 3H20V10Q19 18 12 21Q5 18 4 10ZM12 3V21M4 10H20"/></svg><span>Stemmi</span></a><a class="i-salvati" href="#salvati" aria-label="Salvati" title="Salvati"><svg viewBox="0 0 24 24"><path d="M12 20C4 14 3 10 3 8a4.500 4.500 0 0 1 9-1a4.500 4.500 0 0 1 9 1c0 2-1 6-9 12z"/></svg><span>Salvati</span></a><a class="i-carrello" href="#carrello" aria-label="Carrello" title="Carrello"><svg viewBox="0 0 24 24"><path d="M3 4H6L8 15H18L20 7H7M9 20H9.1M17 20H17.1"/></svg><i id="nc" hidden></i><span>Carrello</span></a><a class="i-gestione" href="#gestione" aria-label="Gestione" title="Gestione"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.200"/><circle cx="12" cy="9.500" r="3"/><path d="M6 18.500Q8 14.500 12 14.500Q16 14.500 18 18.500"/></svg><span>Gestione</span></a></div></header>
+<div id="sezioni"></div><footer id="piede"><div><b>Monstra</b><p>Il Medioevo, pezzo per pezzo.</p></div><nav aria-label="Fondo pagina"><a href="#negozio">Negozio</a><a href="#armeria">Vesti</a><a href="#mappa">Mappa</a><a href="#stemma">Stemmi</a><a href="#ricerca">Ricerca</a><a href="#gestione">Gestione</a></nav><p>Sito in prova: prodotti e prezzi sono di esempio e non si possono ancora acquistare. Figure dall'Arazzo di Bayeux, montaggio: Historic Tale Construction Kit, licenza MIT.</p></footer><div id="nubi" aria-hidden="true"><b></b></div><div id="avviso" role="status"></div>
 <!-- Ogni riga qui sotto è un pezzo del sito. Se uno si rompe, gli altri continuano a funzionare. -->
-<script src="prodotti.js?v=6"></script>
-<script src="build.js?v=6"></script>
-<script src="base.js?v=6"></script>
-<script src="avatar-dati.js?v=6"></script>
-<script src="figure.js?v=6"></script>
-<script src="stemma.js?v=6"></script>
-<script src="avatar.js?v=6"></script>
-<script src="negozio.js?v=6"></script>
-<script src="armeria.js?v=6"></script>
-<script src="mappa-dati.js?v=6"></script>
-<script src="mappa.js?v=6"></script>
-<script src="ricerca.js?v=6"></script>
-<script src="carrello.js?v=6"></script>
-<script src="gestione.js?v=6"></script>
+<script src="prodotti.js?v=7"></script>
+<script src="build.js?v=7"></script>
+<script src="base.js?v=7"></script>
+<script src="avatar-dati.js?v=7"></script>
+<script src="figure.js?v=7"></script>
+<script src="stemma.js?v=7"></script>
+<script src="avatar.js?v=7"></script>
+<script src="negozio.js?v=7"></script>
+<script src="armeria.js?v=7"></script>
+<script src="mappa-dati.js?v=7"></script>
+<script src="mappa.js?v=7"></script>
+<script src="ricerca.js?v=7"></script>
+<script src="carrello.js?v=7"></script>
+<script src="gestione.js?v=7"></script>
 <script>M.avvia()</script>
 </body></html>
